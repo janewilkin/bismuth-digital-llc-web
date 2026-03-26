@@ -16,11 +16,11 @@ Create a new Python project using the claude-project-template and set up a priva
 ## Arguments
 
 - `$1` (required): Project name (e.g., `my-awesome-project`)
-- `$2` (optional): Target directory (defaults to `~/code/claude/$1`)
+- `$2` (optional): Target directory (defaults to sibling of current directory)
 
 ### Examples
 
-Default location (creates at `~/code/claude/my-project/`):
+Default location (creates `../my-project/` next to current directory):
 ```bash
 /init-project my-project
 ```
@@ -37,7 +37,7 @@ Custom location:
 ```bash
 # Arguments passed by skill system: $1 = project name, $2 = target directory
 PROJECT_NAME="$1"
-TARGET_DIR="${2:-$HOME/code/claude/$PROJECT_NAME}"
+TARGET_DIR="${2:-$(cd .. && pwd)/$PROJECT_NAME}"
 
 if [ -z "$PROJECT_NAME" ]; then
     echo "Error: Project name is required"
@@ -102,7 +102,7 @@ if [ -d "$TARGET_DIR" ]; then
     exit 1
 fi
 
-if ! git clone --depth 1 https://github.com/janewilkin/claude-project-template.git "$TARGET_DIR" 2>&1; then
+if ! git clone --depth 1 https://github.com/bismuthdigital/claude-project-template.git "$TARGET_DIR" 2>&1; then
     echo "✗ Failed to clone template"
     exit 1
 fi
