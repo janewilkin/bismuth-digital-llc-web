@@ -21,6 +21,10 @@
       "Edit(.claude/**)",
       "Write(**.py)",
       "Write(.claude/**)",
+      "Edit(next-steps/**)",
+      "Write(next-steps/**)",
+      "Edit(NEXT-STEPS*.md)",
+      "Write(NEXT-STEPS*.md)",
       "Bash(python *)",
       "Bash(python3 *)",
       "Bash(pip install *)",
@@ -77,7 +81,45 @@
       "Bash(mkdir *)",
       "Bash(source *)",
       "Bash(. .venv/bin/activate *)",
-      "Bash(chmod +x *)"
+      "Bash(chmod +x *)",
+      "Bash(*/work-queue.sh *)",
+      "Bash(*/task-format.py *)",
+      "Bash(gh run *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Agent",
+      "Bash(.venv/bin/python *)",
+      "Bash(.venv/bin/pip *)",
+      "Bash(./bin/worktree-info *)",
+      "Bash(./bin/pr *)",
+      "Bash(./bin/ci-status *)",
+      "Bash(./bin/broken-prs)",
+      "Bash(./bin/broken-prs *)",
+      "Bash(./bin/fuzzy-match *)",
+      "Bash(./bin/complete-tasks)",
+      "Bash(./bin/complete-tasks *)",
+      "Bash(./bin/sync-main)",
+      "Bash(./bin/sync-main *)",
+      "Bash(./bin/project-info)",
+      "Bash(./bin/project-info *)",
+      "Bash(./bin/test)",
+      "Bash(./bin/test *)",
+      "Bash(*/worktree-cleanup.sh *)",
+      "Bash(*/task-board.py *)",
+      "Bash(.venv/bin/python scripts/task-board.py *)",
+      "Bash(git rebase *)",
+      "Bash(git rev-parse *)",
+      "Bash(git reset *)",
+      "Bash(git merge *)",
+      "Bash(git -C *)",
+      "Bash(git remote *)",
+      "Bash(git hash-object *)",
+      "Bash(du *)",
+      "Edit(**.md)",
+      "Write(**.md)",
+      "Write(**.sh)",
+      "Write(/tmp/**)",
+      "Read(/tmp/**)"
     ],
     "deny": [
       "Read(.env)",
@@ -97,6 +139,30 @@
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/worktree-check.sh\"",
+            "timeout": 30,
+            "statusMessage": "Checking worktree venv..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/task-guard.sh\"",
+            "timeout": 5,
+            "statusMessage": "Checking task file guard..."
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",

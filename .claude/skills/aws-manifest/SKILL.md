@@ -1,6 +1,6 @@
 ---
 name: aws-manifest
-version: 1.0.0
+version: 1.1.0
 description: >
   Generates an AWS application manifest (docs/aws-manifest.md) declaring the
   project's infrastructure needs for provisioning by bismuth-aws-org.
@@ -10,16 +10,18 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(git remote *), As
 
 # AWS Application Manifest Generator
 
-Generate a `docs/aws-manifest.md` file that declares this project's AWS infrastructure needs, following the [AWS Manifest Spec v1](https://github.com/janewilkin/bismuth-aws-org/blob/main/docs/aws-manifest-spec.md).
+Generate a `docs/aws-manifest.md` file that declares this project's AWS infrastructure needs, following the [AWS Manifest Spec v1](https://github.com/bismuthdigital/bismuth-aws-org/blob/main/docs/aws-manifest-spec.md).
 
 **First**, print the version banner:
 ```
-/aws-manifest v1.0.0
+/aws-manifest v1.1.0
 ```
 
 ## Purpose
 
-The manifest is consumed by [bismuth-aws-org](https://github.com/janewilkin/bismuth-aws-org) to provision Terraform/Terragrunt infrastructure. It must be accurate, complete, and follow the spec exactly.
+The manifest is a **desired-state declaration** — it describes what infrastructure the application needs, not what exists today. It is consumed by [bismuth-aws-org](https://github.com/bismuthdigital/bismuth-aws-org) to provision Terraform/Terragrunt infrastructure.
+
+**Key principle:** The manifest says "I need X" — it never says "X is done." Infrastructure status lives in bismuth-aws-org (Terraform state) and is queried at provisioning time, not tracked in this file. Status tables, deployment readiness checklists, and checkmark/cross indicators do not belong in the manifest.
 
 ## Process
 
@@ -102,7 +104,7 @@ Create `docs/aws-manifest.md` with ALL required sections from the spec.
 <!-- manifest-spec: v1 -->
 # AWS Application Manifest — {Project Name}
 
-> For use by [bismuth-aws-org](https://github.com/janewilkin/bismuth-aws-org) to provision infrastructure.
+> For use by [bismuth-aws-org](https://github.com/bismuthdigital/bismuth-aws-org) to provision infrastructure.
 ```
 
 #### Required Sections
@@ -112,9 +114,8 @@ Create `docs/aws-manifest.md` with ALL required sections from the spec.
 1. **Application Overview** — metadata table with all 7 required fields
 2. **Hosting Requirements** — service categories with per-environment resource tables
 3. **Deployment Integration** — config mapping, publisher behavior, IAM permissions
-4. **Dependencies** — status tracking table (use ❌ Not built for new infrastructure)
-5. **Cost Estimate** — per-resource costs with per-environment and grand totals
-6. **Non-Requirements** — explicitly state what is NOT needed
+4. **Cost Estimate** — per-resource costs with per-environment and grand totals
+5. **Non-Requirements** — explicitly state what is NOT needed
 
 #### Recommended Optional Sections (include when relevant)
 
@@ -137,15 +138,16 @@ These conventions are mandatory:
 ### 6. Validate and Report
 
 After writing the manifest, verify:
-- [ ] All 6 required sections are present
+- [ ] All 5 required sections are present
 - [ ] Application Overview table has all 7 fields
 - [ ] Bucket names follow naming convention
 - [ ] Every service has per-environment resource tables
-- [ ] Dependencies table uses correct status indicators (✅ ⏳ ❌ ❓)
 - [ ] Cost estimate includes per-environment and grand total
 - [ ] Non-Requirements section explicitly states what's excluded
 - [ ] `<!-- manifest-spec: v1 -->` version tag is at the top
 - [ ] No cross-account access patterns (Design Principle #1)
+- [ ] No status indicators — manifest is desired state only
+- [ ] No "Infrastructure Status" or "Dependencies" status tables
 
 ## Output
 
